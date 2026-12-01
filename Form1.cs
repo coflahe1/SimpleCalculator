@@ -14,6 +14,8 @@ public partial class Form1 : Form
         Controls.AddRange(new Control[] { txtA, txtB, lblResult });
         AddButton("+", 20, (a, b) => a + b);
         AddButton("-", 90, (a, b) => a - b);
+        AddButton("×", 160, (a, b) => a* b);
+        AddButton("÷", 230, (a, b) => b == 0 ? throw new DivideByZeroException() : a / b);
     }
 
     private void AddButton(string text, int left, Func<double, double, double> operation)
@@ -22,6 +24,8 @@ public partial class Form1 : Form
         button.Click += (_, _) => Calculate(operation);
         Controls.Add(button);
     }
+    
+
 
     private void Calculate(Func<double, double, double> operation)
     {
